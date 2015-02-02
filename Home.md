@@ -86,3 +86,16 @@ Go to `roles/ceph-osd/defaults/main.yml` and edit the following:
 * devices
 
 This will activate the collocation scenario (journal and osd data on the same disk). For more scenarios, read the file.
+
+## MDS
+
+Go to  ''group_vars/all'' and uncomment fsid :
+```yaml
+###############
+# CONFIGURATION
+###############
+
+## Ceph options
+#
+fsid: "{{ cluster_uuid.stdout }}"
+```
