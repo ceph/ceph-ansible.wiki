@@ -7,7 +7,7 @@ Now setup your Ansible inventory file, usually an example exists in `/etc/ansibl
 
 You can use it or produce a new one like this, this file assumes that you can resolve each hostname:
 
-```
+```yaml
 [mons]
 ceph-monitor01
 ceph-monitor02
