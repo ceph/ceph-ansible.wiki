@@ -60,8 +60,13 @@ You're all set and almost ready to deploy :).
 
 Now a couple of **critical** variables must be applied in order to successfully deploy your cluster.
 
-Go to `roles/ceph-common/defaults/main.yml` and edit the following:
+Go to `group_vars/all` and edit the following:
 
+* decide from which source you want to install ceph, so choose between:
+    * ceph_stable
+    * ceph_stable_ice (old enterprise version)
+    * ceph_stable_rh_storage (enterprise version)
+* fsid: kinda optional but you can set a new one
 * monitor_interface: interface to listen on
 * journal_size: OSD journal size
 * cluster_network
@@ -69,7 +74,7 @@ Go to `roles/ceph-common/defaults/main.yml` and edit the following:
 
 ## Monitor
 
-Go to `roles/ceph-mon/defaults/main.yml` and edit the following:
+Go to `group_vars/mons` and edit the following:
 Only one variable is required:
 
 * monitor_secret
@@ -78,24 +83,16 @@ If you don't have one you can either:
 
 * generate one with: `ceph-authtool --gen-print-key`. The tool comes with the `ceph-common` package, if it's not installed you might fallback to the second method
 * use the file `monitor_keys_example` where you can chose a key. To randomly get a key you can execute `sort -R keys | head -n1`. On Mac OS X the sort won't work however this will `cat monitor_keys_example |  awk 'BEGIN { srand() } rand() >= 0.5 { print; exit }'`
+* on linux `shuf` is awesome for this with: `shuf monitor_keys_example | head -1`
 
 ## OSD
 
-Go to `roles/ceph-osd/defaults/main.yml` and edit the following:
+Go to `group_vars/osds` and edit the following:
 
-* devices
+* choose a scenario between:
+    * journal_collocation
+    * raw_multi_journal
+    * osd_directory
+* edit the devices depending on the scenario
 
-This will activate the collocation scenario (journal and osd data on the same disk). For more scenarios, read the file.
-
-## MDS
-
-Go to  ''group_vars/all'' and uncomment fsid :
-```yaml
-###############
-# CONFIGURATION
-###############
-
-## Ceph options
-#
-fsid: "{{ cluster_uuid.stdout }}"
-```
+For more scenarios, read the file.
