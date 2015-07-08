@@ -69,7 +69,6 @@ Go to `group_vars/all` and edit the following:
 * fsid: kinda optional but you can set a new one
 * monitor_interface: interface to listen on
 * journal_size: OSD journal size
-* cluster_network
 * public_network
 
 ## Monitor
