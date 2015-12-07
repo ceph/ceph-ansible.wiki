@@ -91,9 +91,15 @@ Go to `group_vars/all` and edit the following:
 Go to `group_vars/osds` and edit the following:
 
 * choose a scenario between:
-    * journal_collocation
-    * raw_multi_journal
-    * osd_directory
-* edit the devices depending on the scenario
+    * `journal_collocation`
+    * `raw_multi_journal`
+    * `osd_directory`
+* edit the `devices` depending on the scenario
 
-For more scenarios, read the file.
+# Deploy
+
+Simply run:
+
+```
+$ ansible-playbook site.yml
+```
