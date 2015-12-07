@@ -60,6 +60,16 @@ $ ansible all -m ping
 
 All the pings must succeed, if not check your `/etc/ansible/ansible.cfg` and make sure that the proper user and key are used.
 
+Now enable the site and group_vars files:
+
+```
+$ cp site.yml.sample site.yml
+$ cp group_vars/all.sample group_vars/all
+$ cp group_vars/mons.sample group_vars/mons
+$ cp group_vars/osds.sample group_vars/osds
+...
+...
+```
 You're all set and almost ready to deploy :).
 
 ## Common
