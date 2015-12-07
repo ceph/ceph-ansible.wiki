@@ -60,7 +60,7 @@ $ ansible all -m ping
 
 All the pings must succeed, if not check your `/etc/ansible/ansible.cfg` and make sure that the proper user and key are used.
 
-Now enable the site and group_vars files:
+Now enable the `site.yml` and `group_vars` files:
 
 ```
 $ cp site.yml.sample site.yml
