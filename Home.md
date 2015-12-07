@@ -2,7 +2,13 @@ Welcome to the ceph-ansible wiki!
 
 # Deploy without Vagrant
 
-First install Ansible by using the `bootstrap-ansible.sh` script.
+First clone the repo:
+
+```bash
+$ git clone https://github.com/ceph/ceph-ansible/
+```
+
+Then install Ansible by using the `bootstrap-ansible.sh` script.
 Now setup your Ansible inventory file, usually an example exists in `/etc/ansible/hosts`.
 
 You can use it or produce a new one like this, this file assumes that you can resolve each hostname:
@@ -27,10 +33,10 @@ ceph-mds01
 ceph-rgw01
 ```
 
-Now make sure that you can ssh passwordless to every node:
+Now make sure that you can ssh passwordless to every node, by copying your SSH key on all the server where Ceph will be deployed:
 
 ```
-ansible all -m ping
+$ ansible all -m ping
 192.168.0.1 | success >> {
     "changed": false,
     "ping": "pong"
