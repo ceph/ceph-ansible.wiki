@@ -64,9 +64,9 @@ Now enable the `site.yml` and `group_vars` files:
 
 ```
 $ cp site.yml.sample site.yml
-$ cp group_vars/all.sample group_vars/all
-$ cp group_vars/mons.sample group_vars/mons
-$ cp group_vars/osds.sample group_vars/osds
+$ cp group_vars/all.yml.sample group_vars/all.yml
+$ cp group_vars/mons.yml.sample group_vars/mons.yml
+$ cp group_vars/osds.yml.sample group_vars/osds.yml
 ...
 ...
 ```
