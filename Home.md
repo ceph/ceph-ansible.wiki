@@ -76,7 +76,7 @@ You're all set and almost ready to deploy :).
 
 Now a couple of **critical** variables must be applied in order to successfully deploy your cluster.
 
-Go to `group_vars/all` and edit the following:
+Go to `group_vars/all.yml` and edit the following:
 
 * `ceph_origin`: Where to get Ceph packages from. Two values are recognized:
     * "upstream": Get the packages from some upstream or third-party source. Options for that are listed below.
@@ -87,18 +87,20 @@ Go to `group_vars/all` and edit the following:
     * `ceph_stable_ice`: Use the old Inktank enterprise repository. Only valid on RHEL/CentOS.
     * `ceph_stable_rh_storage`: Use the new Red Hat enterprise repository. Only valid on RHEL.
 * `monitor_interface`: interface to listen on
-* `journal_size`: OSD journal size
 * `public_network`
 
 ## OSD
 
-Go to `group_vars/osds` and edit the following:
+Go to `group_vars/osds.yml` and edit the following:
 
 * choose a scenario between:
     * `journal_collocation`
     * `raw_multi_journal`
+    * `dmcrypt_journal_collocation`
+    * `dmcrypt_dedicated_journal`
+    * `bluestore`
     * `osd_directory`
-* edit the `devices` depending on the scenario
+* edit the `devices` and/or `raw_journal_devices` depending on the scenario
 
 # Deploy
 
