@@ -31,6 +31,12 @@ ceph-mds01
 
 [rgws]
 ceph-rgw01
+
+[rbdmirrors]
+ceph-rbd-mirror-01
+
+[clients]
+ceph-client-01
 ```
 
 Now make sure that you can ssh passwordless to every node, by copying your SSH key on all the server where Ceph will be deployed:
