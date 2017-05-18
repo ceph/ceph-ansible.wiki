@@ -84,7 +84,7 @@ Now a couple of **critical** variables must be applied in order to successfully 
 
 Go to `group_vars/all.yml` and edit the following:
 
-* `ceph_origin`: Where to get Ceph packages from. Two values are recognized:
+* `ceph_origin`: Where to get Ceph packages from. Three values are recognized:
     * `upstream`: get the packages from some upstream or third-party source. Options for that are listed below.
     * `distro`: get the packages from the distro itself, without adding any additional repos. Note that RHEL/CentOS do not include Ceph packages, but `ceph_origin: distro` can be used on those distros to simply install the Ceph packages without adding a repository, under the assumption that the administrator has added packages to the repos already existing on the box.
     * `local`: use a local directory where Ceph was built manually. This won't build Ceph for you, ceph-ansible simply consumes a directory and expect to find binaries, if the directory doesn't have the binaries, nothing will be installed.
