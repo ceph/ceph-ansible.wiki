@@ -84,7 +84,7 @@ Now a couple of **critical** variables must be applied in order to successfully 
 
 Go to `group_vars/all.yml` and edit the following:
 
-#### Installation
+#### Installation source
 
 * `ceph_origin`: Where to get Ceph packages from. Three values are recognized:
     * `upstream`: get the packages from some upstream or third-party source. Options for that are listed below.
