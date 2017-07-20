@@ -8,7 +8,7 @@ First clone the repo:
 $ git clone https://github.com/ceph/ceph-ansible/
 ```
 
-Then install Ansible by using the `install-ansible.sh` script.
+Then install Ansible, either with `pip` or with your package manager.
 Now setup your Ansible inventory file, usually an example exists in `/etc/ansible/hosts`.
 
 You can use it or produce a new one like this, this file assumes that you can resolve each hostname:
